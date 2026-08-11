@@ -1,0 +1,7 @@
+{
+  "month": "2026-08",
+  "note": "Plantilla mensual. Cada objetivo mensual debe colgar de un annual_objective_id.",
+  "objectives": [
+    { "id": "m-2026-08-allup-caja", "annual_objective_id": "allup-facturacion", "company": "ALLUP", "title": "Recaudo del mes", "month": "2026-08", "target": null, "current": null, "expected_result": "INCOMPLETO: definir meta de recaudo", "key_results": [], "status": "AT_RISK", "risk": "", "owner": "Francisco" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "ceo-lifeos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sistema operativo ejecutivo: claridad semanal, decisiones, delegación y control multicompañía.",
+  "scripts": {
+    "build": "node scripts/build-check.mjs",
+    "test": "node scripts/test.mjs",
+    "validate": "node scripts/validate-data.mjs",
+    "dev": "netlify dev"
+  },
+  "engines": { "node": ">=20" }
+}

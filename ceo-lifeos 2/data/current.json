@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "generated_at": null,
+    "week": null,
+    "month": null,
+    "year": 2026,
+    "provider": null,
+    "model": null,
+    "partial_sync": false,
+    "counts": {},
+    "note": "Estado semilla. Se reemplaza completo en la primera sincronización."
+  },
+  "annual": { "objectives": [] },
+  "monthly": { "objectives": [] },
+  "weekly": { "theme": "", "status": "FOCUSED" },
+  "companies": {
+    "ALLUP": { "status": "AT_RISK", "main_objective": "INCOMPLETO: definir objetivo anual", "main_risk": "INCOMPLETO", "weekly_result": "", "progress": 0 },
+    "TEKY": { "status": "AT_RISK", "main_objective": "INCOMPLETO: definir objetivo anual", "main_risk": "INCOMPLETO", "weekly_result": "", "progress": 0 },
+    "SPORTS_CROWD": { "status": "AT_RISK", "main_objective": "INCOMPLETO: definir objetivo anual", "main_risk": "INCOMPLETO", "weekly_result": "", "progress": 0 },
+    "PERSONAL": { "status": "AT_RISK", "main_objective": "INCOMPLETO: definir objetivo anual", "main_risk": "INCOMPLETO", "weekly_result": "", "progress": 0 }
+  },
+  "critical_outcomes": [],
+  "decisions": [],
+  "my_actions": [],
+  "delegated_actions": [],
+  "calendar_proposals": [],
+  "email_proposals": [],
+  "risks": [],
+  "flagged": [],
+  "capacity": {},
+  "source_health": {},
+  "evolution": {}
+}

@@ -1,0 +1,270 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ceo-lifeos/schemas/current.schema.json",
+  "title": "CEO LifeOS current state",
+  "type": "object",
+  "required": ["meta", "annual", "monthly", "weekly", "companies", "critical_outcomes", "decisions", "my_actions", "delegated_actions", "calendar_proposals", "email_proposals", "risks", "flagged", "capacity", "source_health", "evolution"],
+  "definitions": {
+    "company": { "type": "string", "enum": ["ALLUP", "TEKY", "SPORTS_CROWD", "PERSONAL"] },
+    "priority": { "type": "string", "enum": ["P0", "P1", "P2", "P3"] },
+    "status": { "type": "string", "enum": ["ON_TRACK", "AT_RISK", "OFF_TRACK", "DONE"] },
+    "level": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+    "source": {
+      "type": "object",
+      "required": ["type", "id"],
+      "properties": {
+        "type": { "type": "string", "enum": ["email", "read", "teams", "calendar", "manual"] },
+        "id": { "type": "string" },
+        "url": { "type": "string" }
+      }
+    }
+  },
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "generated_at": { "type": ["string", "null"] },
+        "week": { "type": ["string", "null"] },
+        "month": { "type": ["string", "null"] },
+        "year": { "type": ["integer", "null"] },
+        "provider": { "type": ["string", "null"] },
+        "model": { "type": ["string", "null"] },
+        "partial_sync": { "type": "boolean" },
+        "counts": { "type": "object" },
+        "errors": { "type": "object" }
+      }
+    },
+    "annual": {
+      "type": "object",
+      "properties": {
+        "objectives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "company", "title"],
+            "properties": {
+              "id": { "type": "string" },
+              "company": { "$ref": "#/definitions/company" },
+              "title": { "type": "string" },
+              "description": { "type": "string" },
+              "metric": { "type": "string" },
+              "target": { "type": ["number", "null"] },
+              "current": { "type": ["number", "null"] },
+              "unit": { "type": "string" },
+              "progress": { "type": ["number", "null"] },
+              "status": { "$ref": "#/definitions/status" },
+              "deadline": { "type": "string" },
+              "owner": { "type": "string" },
+              "confidence": { "type": "number" },
+              "notes": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "monthly": {
+      "type": "object",
+      "properties": {
+        "objectives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "annual_objective_id": { "type": ["string", "null"] },
+              "company": { "$ref": "#/definitions/company" },
+              "month": { "type": "string" },
+              "target": { "type": ["number", "null"] },
+              "current": { "type": ["number", "null"] },
+              "expected_result": { "type": "string" },
+              "key_results": { "type": "array", "items": { "type": "string" } },
+              "status": { "$ref": "#/definitions/status" },
+              "risk": { "type": "string" },
+              "owner": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "weekly": {
+      "type": "object",
+      "properties": {
+        "theme": { "type": "string" },
+        "status": { "type": "string", "enum": ["FOCUSED", "AT_RISK", "OVERLOADED"] }
+      }
+    },
+    "companies": { "type": "object" },
+    "critical_outcomes": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["id", "company", "priority", "title"],
+        "properties": {
+          "id": { "type": "string" },
+          "company": { "$ref": "#/definitions/company" },
+          "priority": { "$ref": "#/definitions/priority" },
+          "title": { "type": "string" },
+          "expected_result": { "type": "string" },
+          "metric": { "type": "string" },
+          "deadline": { "type": "string" },
+          "owner": { "type": "string" },
+          "status": { "$ref": "#/definitions/status" },
+          "confidence": { "type": "number" },
+          "annual_objective_id": { "type": ["string", "null"] },
+          "monthly_objective_id": { "type": ["string", "null"] },
+          "incomplete": { "type": "boolean" },
+          "sources": { "type": "array", "items": { "$ref": "#/definitions/source" } }
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["id", "decision"],
+        "properties": {
+          "id": { "type": "string" },
+          "company": { "$ref": "#/definitions/company" },
+          "decision": { "type": "string" },
+          "deadline": { "type": "string" },
+          "impact": { "type": "string" },
+          "lever": { "type": "string" },
+          "options": { "type": "array", "items": { "type": "string" } },
+          "recommendation": { "type": "string" },
+          "information_missing": { "type": "array", "items": { "type": "string" } },
+          "sources": { "type": "array", "items": { "$ref": "#/definitions/source" } }
+        }
+      }
+    },
+    "my_actions": {
+      "type": "array",
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["id", "action"],
+        "properties": {
+          "id": { "type": "string" },
+          "company": { "$ref": "#/definitions/company" },
+          "priority": { "$ref": "#/definitions/priority" },
+          "action": { "type": "string" },
+          "type": { "type": "string", "enum": ["DECIDIR", "APROBAR", "NEGOCIAR", "RELACIONAR", "DESBLOQUEAR", "DIRIGIR"] },
+          "expected_result": { "type": "string" },
+          "deadline": { "type": "string" },
+          "estimated_hours": { "type": "number" },
+          "lever": { "type": "string" },
+          "sources": { "type": "array", "items": { "$ref": "#/definitions/source" } }
+        }
+      }
+    },
+    "delegated_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "responsible", "activity"],
+        "properties": {
+          "id": { "type": "string" },
+          "company": { "$ref": "#/definitions/company" },
+          "responsible": { "type": "string" },
+          "activity": { "type": "string" },
+          "expected_result": { "type": "string" },
+          "definition_of_done": { "type": "string" },
+          "metric": { "type": "string" },
+          "deadline": { "type": "string" },
+          "priority": { "$ref": "#/definitions/priority" },
+          "dependency": { "type": "string" },
+          "reason": { "type": "string" },
+          "sources": { "type": "array", "items": { "$ref": "#/definitions/source" } }
+        }
+      }
+    },
+    "calendar_proposals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "subject", "start", "end"],
+        "properties": {
+          "id": { "type": "string" },
+          "company": { "$ref": "#/definitions/company" },
+          "subject": { "type": "string" },
+          "type": { "type": "string", "enum": ["DEEP_WORK", "CLIENT", "DECISION", "ADMIN"] },
+          "start": { "type": "string" },
+          "end": { "type": "string" },
+          "body": { "type": "string" },
+          "related_action_id": { "type": ["string", "null"] },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "email_proposals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "subject", "body"],
+        "properties": {
+          "id": { "type": "string" },
+          "company": { "$ref": "#/definitions/company" },
+          "to": { "type": "string" },
+          "cc": { "type": "string" },
+          "subject": { "type": "string" },
+          "body": { "type": "string" },
+          "related_delegation_id": { "type": ["string", "null"] },
+          "related_source": { "type": ["object", "null"] },
+          "status": { "type": "string", "enum": ["PENDING", "DRAFTED", "SENT"] }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "properties": {
+          "id": { "type": "string" },
+          "company": { "$ref": "#/definitions/company" },
+          "category": { "type": "string", "enum": ["cash", "margin", "sales", "client", "delivery", "product", "technology", "people", "ceo_capacity", "execution"] },
+          "title": { "type": "string" },
+          "probability": { "$ref": "#/definitions/level" },
+          "impact": { "$ref": "#/definitions/level" },
+          "priority": { "$ref": "#/definitions/priority" },
+          "mitigation": { "type": "string" },
+          "owner": { "type": "string" },
+          "sources": { "type": "array", "items": { "$ref": "#/definitions/source" } }
+        }
+      }
+    },
+    "flagged": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "classification"],
+        "properties": {
+          "id": { "type": "string" },
+          "message_id": { "type": "string" },
+          "subject": { "type": "string" },
+          "from": { "type": "string" },
+          "date": { "type": "string" },
+          "company": { "$ref": "#/definitions/company" },
+          "classification": { "type": "string", "enum": ["CEO_DECISION", "DELEGATE", "WAITING", "FOLLOW_UP", "CLOSE_FLAG"] },
+          "why": { "type": "string" },
+          "suggested_action": { "type": "string" },
+          "url": { "type": "string" }
+        }
+      }
+    },
+    "capacity": {
+      "type": "object",
+      "properties": {
+        "capacity_hours": { "type": "number" },
+        "meeting_hours": { "type": "number" },
+        "ceo_work_hours": { "type": "number" },
+        "buffer_hours": { "type": "number" },
+        "used_pct": { "type": "number" },
+        "target_buffer_hours": { "type": "number" },
+        "status": { "type": "string", "enum": ["FOCUSED", "AT_RISK", "OVERLOADED"] }
+      }
+    },
+    "source_health": { "type": "object" },
+    "evolution": { "type": "object" }
+  }
+}

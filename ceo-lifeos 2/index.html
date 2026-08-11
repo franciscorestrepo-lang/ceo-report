@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0A0E13" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="LifeOS" />
+<title>CEO LifeOS</title>
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="apple-touch-icon" href="/icons/icon-192.png" />
+<link rel="icon" href="/icons/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/styles.css" />
+<script src="https://alcdn.msauth.net/browser/3.7.1/js/msal-browser.min.js"></script>
+</head>
+<body>
+
+<div id="boot" class="boot">
+  <div class="boot-mark">CEO<span>LifeOS</span></div>
+  <div class="boot-note">Cargando estado ejecutivo…</div>
+</div>
+
+<header class="topbar" hidden>
+  <div class="topbar-left">
+    <div class="wordmark">CEO<span>LifeOS</span></div>
+    <div class="stamp" id="lastSync">Sin sincronizar</div>
+  </div>
+  <div class="topbar-right">
+    <button class="icon-btn" id="btnSearch" aria-label="Buscar">⌕</button>
+    <button class="btn btn-primary" id="btnRefresh">Actualizar</button>
+    <button class="icon-btn" id="btnAccount" aria-label="Cuenta">◉</button>
+  </div>
+</header>
+
+<main id="app" hidden>
+
+  <!-- HOME -->
+  <section class="view" data-view="home">
+    <div class="week-head">
+      <div class="eyebrow" id="weekLabel">Semana —</div>
+      <h1 class="hero" id="weekStatusText">Estado sin calcular</h1>
+      <p class="hero-sub" id="weekSummary">Pulsa Actualizar para leer Outlook, Calendario, Teams y Read AI.</p>
+    </div>
+
+    <div class="card load-card">
+      <div class="card-head">
+        <h2>Carga ejecutiva</h2>
+        <span class="pill" id="loadStatus">—</span>
+      </div>
+      <div class="gauge" id="loadGauge" role="img" aria-label="Distribución de capacidad semanal">
+        <div class="gauge-track">
+          <div class="gauge-seg seg-meet" style="width:0%"></div>
+          <div class="gauge-seg seg-work" style="width:0%"></div>
+          <div class="gauge-seg seg-buffer" style="width:0%"></div>
+        </div>
+        <div class="gauge-ticks" aria-hidden="true"></div>
+      </div>
+      <div class="gauge-legend" id="loadLegend"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>5 resultados críticos</h2><span class="pill" id="outcomeCount">0/5</span></div>
+      <div id="criticalOutcomes" class="stack"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Compañías</h2></div>
+      <div class="company-grid" id="companyCards"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Siguiente decisión</h2></div>
+      <div id="nextDecision" class="stack"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Salud de fuentes</h2></div>
+      <div id="sourceHealth" class="chips"></div>
+    </div>
+  </section>
+
+  <!-- OBJECTIVES -->
+  <section class="view" data-view="objectives" hidden>
+    <div class="tabs" role="tablist">
+      <button class="tab is-active" data-otab="year" role="tab">Año</button>
+      <button class="tab" data-otab="month" role="tab">Mes</button>
+      <button class="tab" data-otab="week" role="tab">Semana</button>
+    </div>
+    <div id="objectivesBody" class="stack"></div>
+  </section>
+
+  <!-- FOCUS -->
+  <section class="view" data-view="focus" hidden>
+    <div class="card">
+      <div class="card-head"><h2>Mis acciones</h2><span class="pill" id="myActionCount">0/7</span></div>
+      <div id="myActions" class="stack"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Calendario de la semana</h2></div>
+      <div id="weekCalendar" class="stack"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Bloques propuestos</h2><button class="btn btn-ghost" id="btnCreateEvents">Crear seleccionados en Outlook</button></div>
+      <div id="calendarProposals" class="stack"></div>
+    </div>
+  </section>
+
+  <!-- DELEGATE -->
+  <section class="view" data-view="delegate" hidden>
+    <div class="card">
+      <div class="card-head"><h2>Delegado</h2><span class="pill" id="delegatedCount">0</span></div>
+      <div id="delegatedActions" class="stack"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Correos por aprobar</h2></div>
+      <div id="emailProposals" class="stack"></div>
+    </div>
+  </section>
+
+  <!-- MORE -->
+  <section class="view" data-view="more" hidden>
+    <div class="tabs" role="tablist">
+      <button class="tab is-active" data-mtab="risks" role="tab">Riesgos</button>
+      <button class="tab" data-mtab="flagged" role="tab">Banderas</button>
+      <button class="tab" data-mtab="history" role="tab">Histórico</button>
+      <button class="tab" data-mtab="settings" role="tab">Ajustes</button>
+    </div>
+    <div id="moreBody" class="stack"></div>
+  </section>
+</main>
+
+<nav class="tabbar" id="tabbar" hidden>
+  <button class="tabbar-btn is-active" data-nav="home"><span>Home</span></button>
+  <button class="tabbar-btn" data-nav="objectives"><span>Objetivos</span></button>
+  <button class="tabbar-btn" data-nav="focus"><span>Foco</span></button>
+  <button class="tabbar-btn" data-nav="delegate"><span>Delegar</span></button>
+  <button class="tabbar-btn" data-nav="more"><span>Más</span></button>
+</nav>
+
+<!-- Sync overlay -->
+<div class="overlay" id="syncOverlay" hidden>
+  <div class="sync-panel">
+    <div class="sync-title">Actualizando LifeOS</div>
+    <ol class="sync-steps" id="syncSteps"></ol>
+    <div class="sync-foot">
+      <span id="syncStatus">…</span>
+      <button class="btn btn-ghost" id="btnCloseSync" hidden>Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="overlay" id="modal" hidden>
+  <div class="modal-panel">
+    <div class="modal-head"><h3 id="modalTitle">—</h3><button class="icon-btn" id="btnCloseModal">✕</button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<!-- Search -->
+<div class="overlay" id="searchOverlay" hidden>
+  <div class="search-panel">
+    <input id="searchInput" class="search-input" type="search" placeholder="Buscar cliente, objetivo, decisión, riesgo…" autocomplete="off" />
+    <div id="searchResults" class="stack"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "generated_at": "2026-08-10T13:05:00.000Z",
+    "week": "2026-W33",
+    "month": "2026-08",
+    "year": 2026,
+    "provider": "demo",
+    "model": "demo",
+    "partial_sync": false,
+    "counts": { "emails_in": 187, "emails_out": 64, "flagged": 12, "events": 41, "teams_messages": 58, "read_meetings": 9 },
+    "note": "DATOS DE DEMOSTRACIÓN. No son reales. Sirven para ver la interfaz antes de la primera sincronización: abre /?demo=1"
+  },
+  "annual": { "objectives": [] },
+  "monthly": { "objectives": [] },
+  "weekly": { "theme": "Caja y cierre comercial", "status": "AT_RISK" },
+  "companies": {
+    "ALLUP": { "status": "AT_RISK", "main_objective": "DEMO — objetivo anual", "main_risk": "DEMO — concentración de pipeline", "weekly_result": "DEMO — cerrar renovación", "progress": 42 },
+    "TEKY": { "status": "ON_TRACK", "main_objective": "DEMO — productización", "main_risk": "DEMO — capacidad del equipo", "weekly_result": "DEMO — cerrar sprint", "progress": 55 },
+    "SPORTS_CROWD": { "status": "OFF_TRACK", "main_objective": "DEMO — clubes activos", "main_risk": "DEMO — estabilidad", "weekly_result": "DEMO — plan de incidentes", "progress": 24 },
+    "PERSONAL": { "status": "AT_RISK", "main_objective": "DEMO — foco", "main_risk": "DEMO — dispersión", "weekly_result": "DEMO — 2 bloques protegidos", "progress": 30 }
+  },
+  "critical_outcomes": [
+    { "id": "out-1", "company": "ALLUP", "priority": "P0", "title": "DEMO — Asegurar recaudo de la semana", "expected_result": "Cobros confirmados por escrito", "metric": "COP recaudado", "deadline": "2026-08-14", "owner": "Francisco", "status": "AT_RISK", "confidence": 60, "sources": [{ "type": "email", "id": "demo-1" }] },
+    { "id": "out-2", "company": "TEKY", "priority": "P1", "title": "DEMO — Cerrar alcance del sprint", "expected_result": "Alcance firmado", "metric": "", "deadline": "", "owner": "", "status": "ON_TRACK", "confidence": 70, "sources": [] }
+  ],
+  "decisions": [
+    { "id": "dec-1", "company": "ALLUP", "decision": "DEMO — Definir si se contrata el consultor senior ahora o en septiembre", "deadline": "2026-08-12", "impact": "Margen y capacidad de delivery", "lever": "margen", "options": ["Contratar ya", "Esperar al cierre del mes"], "recommendation": "Esperar a confirmar el recaudo", "information_missing": ["Proyección de caja a 30 días"], "owner": "Francisco", "sources": [] }
+  ],
+  "my_actions": [
+    { "id": "act-1", "company": "ALLUP", "priority": "P0", "action": "DEMO — Llamar al sponsor del cliente ancla", "type": "RELACIONAR", "expected_result": "Compromiso de fecha de pago", "deadline": "2026-08-11", "estimated_hours": 1, "owner": "Francisco", "lever": "caja", "sources": [] },
+    { "id": "act-2", "company": "SPORTS_CROWD", "priority": "P1", "action": "DEMO — Aprobar plan de estabilización", "type": "APROBAR", "expected_result": "Plan aprobado con dueño y fecha", "deadline": "2026-08-13", "estimated_hours": 2, "owner": "Francisco", "lever": "riesgo", "sources": [] }
+  ],
+  "delegated_actions": [
+    { "id": "del-1", "company": "ALLUP", "responsible": "RESPONSABLE POR DEFINIR", "activity": "DEMO — Consolidar estado de cartera por cliente", "expected_result": "Tabla de cartera con fechas comprometidas", "definition_of_done": "Archivo compartido y revisado", "metric": "% cartera con fecha", "deadline": "2026-08-12", "priority": "P1", "dependency": "", "reason": "Es análisis, no decisión", "sources": [] }
+  ],
+  "calendar_proposals": [
+    { "id": "cal-1", "company": "ALLUP", "subject": "DEMO — Bloque de decisiones", "type": "DECISION", "start": "2026-08-11T07:30:00", "end": "2026-08-11T09:00:00", "body": "", "related_action_id": "act-1", "reason": "Concentra las decisiones antes del comité" }
+  ],
+  "email_proposals": [],
+  "risks": [
+    { "id": "risk-1", "company": "ALLUP", "category": "cash", "title": "DEMO — Caja ajustada frente a nómina", "probability": "HIGH", "impact": "HIGH", "priority": "P0", "mitigation": "Acelerar recaudo y diferir gasto no crítico", "owner": "Francisco", "sources": [] },
+    { "id": "risk-2", "company": "SPORTS_CROWD", "category": "technology", "title": "DEMO — Incidentes recurrentes en producción", "probability": "MEDIUM", "impact": "HIGH", "priority": "P1", "mitigation": "Plan de estabilización con dueño único", "owner": "RESPONSABLE POR DEFINIR", "sources": [] }
+  ],
+  "flagged": [
+    { "id": "flag-1", "message_id": "demo-msg-1", "subject": "DEMO — Propuesta pendiente de respuesta", "from": "cliente@demo.com", "date": "2026-08-07T14:00:00.000Z", "company": "ALLUP", "classification": "CEO_DECISION", "why": "Espera tu decisión de precio", "suggested_action": "Responder con el rango aprobado", "url": "" }
+  ],
+  "capacity": { "capacity_hours": 31, "meeting_hours": 19, "ceo_work_hours": 7, "buffer_hours": 5, "used_pct": 83.9, "target_buffer_hours": 9.3, "status": "AT_RISK" },
+  "source_health": {
+    "mail": { "status": "OK", "items": 251 },
+    "flagged": { "status": "OK", "items": 12 },
+    "calendar": { "status": "OK", "items": 41 },
+    "teams": { "status": "OK", "items": 58 },
+    "read_ai": { "status": "OK", "items": 9 }
+  },
+  "evolution": {}
+}
